@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+/* ---------------- GLOBAL ---------------- */
+
+*{
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+:root {
+
+  --rpg-yellow: #FFD45A;
+
+  --rpg-primary: #4A90E2;
+  --rpg-secondary: #6c757d;
+  --rpg-success: #4CAF50;
+  --rpg-danger: #FF5A5A;
+  --rpg-warning: #FFC107;
+  --rpg-info: #17a2b8;
+
+  --rpg-border-light: #4a4a6a;
+  --rpg-border-dark: #0a0a15;
+}
+
+/* Layout */
+
+.rpg-container{
+  max-width: 600px;
+  margin: auto;
+}
+
+.rpg-space-sm{ margin-top: 8px; }
+.rpg-space-md{ margin-top: 16px; }
+.rpg-space-lg{ margin-top: 24px; }
+
+/* ---------------- CARDS ---------------- */
+
+.rpg-card{
+  background: var(--rpg-yellow);
+  padding: 20px;
+
+  border-top: 2px solid var(--rpg-border-light);
+  border-left: 2px solid var(--rpg-border-light);
+
+  border-right: 2px solid var(--rpg-border-dark);
+  border-bottom: 2px solid var(--rpg-border-dark);
+}
+
+/* ---------------- BUTTONS ---------------- */
+
+button {
+	margin: 10px 5px;
+}
+
+.rpg-button{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 18px;
+  font-weight: bold;
+  color: white;
+
+  border-top: 2px solid black;
+  border-left: 2px solid black;
+  border-right: 2px solid rgba(0,0,0,0.5);
+  border-bottom: 2px solid rgba(0,0,0,0.5);
+
+  box-shadow: 0px 5px 0 black;
+
+  border-radius: 4px;
+  user-select: none;
+  cursor: pointer;
+
+  transition: transform 0.05s, box-shadow 0.05s;
+}
+
+.rpg-button:hover{
+  filter: brightness(1.1);
+}
+
+.rpg-button:active{
+  box-shadow: 0px 1px 0 black;
+  transform: translateY(4px);
+}
+
+.rpg-button:disabled{
+  background: #d6b44a;
+  color: #555;
+  opacity: 0.7;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Button Variants */
+
+.rpg-button.primary{
+  background: var(--rpg-primary);
+  border-bottom: 2px solid #2c5e9a;
+  border-right: 2px solid #2c5e9a;
+}
+
+.rpg-button.secondary{
+  background: var(--rpg-secondary);
+  border-bottom: 2px solid #444;
+  border-right: 2px solid #444;
+}
+
+.rpg-button.success{
+  background: var(--rpg-success);
+  border-bottom: 2px solid #2e7031;
+  border-right: 2px solid #2e7031;
+}
+
+.rpg-button.danger{
+  background: var(--rpg-danger);
+  border-bottom: 2px solid #7a0000;
+  border-right: 2px solid #7a0000;
+}
+
+.rpg-button.warning{
+  background: var(--rpg-warning);
+  color: black;
+  border-bottom: 2px solid #b38300;
+  border-right: 2px solid #b38300;
+}
+
+.rpg-button.info{
+  background: var(--rpg-info);
+  border-bottom: 2px solid #0f6674;
+  border-right: 2px solid #0f6674;
+}
+
+/* Button Sizes */
+
+.rpg-button.circle{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  padding:0;
+}
+
+.rpg-button.big-circle{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+}
+
+.rpg-button.wide{
+  width:200px;
+}
+
+/* ---------------- FORM ---------------- */
+
+.rpg-form-group{
+  margin-bottom:16px;
+}
+
+.rpg-label{
+  font-weight:bold;
+  display:block;
+  margin-bottom:6px;
+}
+
+.rpg-input{
+  width:100%;
+  padding:10px;
+
+  border-top:2px solid var(--rpg-border-dark);
+  border-left:2px solid var(--rpg-border-dark);
+  border-right:2px solid var(--rpg-border-light);
+  border-bottom:2px solid var(--rpg-border-light);
+
+  background:#fff3c4;
+
+  outline:none;
+
+  box-shadow: inset 0px 4px 0 rgba(0,0,0,0.2);
+}
+
+.rpg-input:focus{
+  background:#fff8dc;
+}
+
+.rpg-textarea{
+  width:100%;
+  padding:10px;
+
+  border-top:2px solid var(--rpg-border-dark);
+  border-left:2px solid var(--rpg-border-dark);
+  border-right:2px solid var(--rpg-border-light);
+  border-bottom:2px solid var(--rpg-border-light);
+
+  background:#fff3c4;
+
+  outline:none;
+
+  box-shadow: inset 0px 4px 0 rgba(0,0,0,0.2);
+}
+
+.rpg-textarea:focus{
+  background:#fff8dc;
+}
+
+.rpg-select{
+  padding:10px;
+
+  border-top:2px solid var(--rpg-border-dark);
+  border-left:2px solid var(--rpg-border-dark);
+  border-right:2px solid var(--rpg-border-light);
+  border-bottom:2px solid var(--rpg-border-light);
+
+  background:#fff3c4;
+}
+
+.rpg-checkbox{
+  width:18px;
+  height:18px;
+}
+
+/* ---------------- XP BAR ---------------- */
+
+.rpg-xp-container{
+  width:300px;
+  height:15px;
+
+  background:#fff3c4;
+
+  border-top:2px solid var(--rpg-border-dark);
+  border-left:2px solid var(--rpg-border-dark);
+  border-right:2px solid var(--rpg-border-light);
+  border-bottom:2px solid var(--rpg-border-light);
+  border-radius: 10px;
+
+  overflow:hidden;
+}
+
+.rpg-xp-bar{
+  height:100%;
+  width:70%;
+
+  background:var(--rpg-success);
+  border-right:2px solid #2e7031;
+
+  transition:width 0.3s;
+}
+
+/* ---------------- QUEST CARD ---------------- */
+
+.rpg-quest-title{
+  font-weight:bold;
+  margin-bottom:6px;
+}
+
+.rpg-quest-reward{
+  font-size:14px;
+  color:#7a0000;
+}
+
+/* ---------------- LEVEL BADGE ---------------- */
+
+.rpg-level-badge{
+  display:inline-block;
+
+  background:var(--rpg-danger);
+  color:white;
+
+  padding:6px 12px;
+  font-weight:bold;
+
+  border-top:2px solid black;
+  border-left:2px solid black;
+  border-right:2px solid #7a0000;
+  border-bottom:2px solid #7a0000;
+
+  box-shadow:0px 3px 0 black;
+}
+
+</style>
+
+<title>RPG UI System</title>
+</head>
+
+<body>
+
+<div class="rpg-container">
+
+<div class="rpg-card rpg-space-lg">
+Gamified Panel
+</div>
+
+<div class="rpg-space-lg">
+
+<button class="rpg-button primary">Primary</button>
+<button class="rpg-button secondary">Secondary</button>
+<button class="rpg-button success">Success</button>
+<button class="rpg-button danger">Danger</button>
+<button class="rpg-button warning">Warning</button>
+<button class="rpg-button info">Info</button>
+
+<div class="rpg-space-md"></div>
+
+<button class="rpg-button info circle">i</button>
+<button class="rpg-button danger big-circle">X</button>
+
+<div class="rpg-space-md"></div>
+
+<button class="rpg-button primary wide">Wide Button</button>
+
+</div>
+
+<div class="rpg-card rpg-space-lg">
+
+<div class="rpg-form-group">
+<label class="rpg-label">Quest Name</label>
+<input class="rpg-input">
+</div>
+
+<div class="rpg-form-group">
+<label class="rpg-label">Difficulty</label>
+<select class="rpg-select">
+<option>Easy</option>
+<option>Medium</option>
+<option>Hard</option>
+</select>
+</div>
+
+<div class="rpg-form-group">
+<label class="rpg-label">Quest Description</label>
+<textarea class="rpg-textarea"></textarea>
+</div>
+
+<div class="rpg-form-group">
+<label>
+<input type="checkbox" class="rpg-checkbox"> Completed
+</label>
+</div>
+
+<button class="rpg-button success">Start Quest</button>
+<button class="rpg-button secondary">Cancel Quest</button>
+
+</div>
+
+<div class="rpg-space-lg"></div>
+
+<div class="rpg-level-badge">LVL 5</div>
+
+<div class="rpg-space-md"></div>
+
+<label class="rpg-label">XP</label>
+
+<div class="rpg-xp-container">
+<div class="rpg-xp-bar"></div>
+</div>
+
+
+<label class="rpg-label">Knowledge</label>
+
+<div class="rpg-xp-container">
+<div class="rpg-xp-bar"></div>
+</div>
+
+<label class="rpg-label">Health</label>
+
+<div class="rpg-xp-container">
+<div class="rpg-xp-bar"></div>
+</div>
+
+<div class="rpg-space-lg"></div>
+
+<div class="rpg-card">
+
+<div class="rpg-quest-title">
+Build Angular Component
+</div>
+
+<div>
+Implement UI panel and buttons
+</div>
+
+<div class="rpg-quest-reward">
+Reward: +200 XP
+</div>
+
+<div class="rpg-space-md"></div>
+
+<button class="rpg-button success">
+Complete Quest
+</button>
+
+</div>
+
+</div>
+
+</body>
+</html>
